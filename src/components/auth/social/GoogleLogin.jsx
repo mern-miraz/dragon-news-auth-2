@@ -4,12 +4,12 @@ import { useLocation } from "react-router";
 import SocialButton from "./SocialButton";
 const GoogleLogin = () => {
   const { loginWithGoogle } = useAuth();
-  const { state } = useLocation();
+  const from = useLocation().state?.from;
   return (
     <SocialButton
       icon={FaGoogle}
       text="Login with Google"
-      onClick={() => loginWithGoogle(state)}
+      onClick={() => loginWithGoogle(from)}
     />
   );
 };

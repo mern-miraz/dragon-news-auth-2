@@ -64,14 +64,14 @@ const Navbar = () => {
           ) : user ? (
             <button
               onClick={handleLogout}
-              className="px-4 py-2 rounded-xl bg-primary text-white hover:opacity-90 transition"
+              className="px-4 py-2 rounded-xl bg-primary text-white hover:opacity-90 transition cursor-pointer"
             >
               Logout
             </button>
           ) : (
             <button
               onClick={() => navigate("/auth/login")}
-              className="px-4 py-2 rounded-xl bg-primary text-white hover:opacity-90 transition"
+              className="px-4 py-2 rounded-xl bg-primary text-white hover:opacity-90 transition cursor-pointer"
             >
               Login
             </button>

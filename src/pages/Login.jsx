@@ -13,13 +13,13 @@ const Login = () => {
     password: "",
   });
 
-  const { state: redirectPath } = useLocation();
+  const from = useLocation().state?.from;
 
   const { login } = useAuth(formData, resetForm);
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    await login(formData, resetForm, redirectPath);
+    await login(formData, resetForm, from);
   };
 
   return (
@@ -51,7 +51,7 @@ const Login = () => {
               placeholder="Enter your password"
             />
 
-            <button className="w-full bg-secondary-custom text-white py-3 rounded-xl font-semibold">
+            <button className="w-full bg-secondary-custom text-white py-3 rounded-xl font-semibold cursor-pointer">
               Login
             </button>
           </form>

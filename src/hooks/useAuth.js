@@ -69,7 +69,7 @@ export const useAuth = () => {
     }
   };
 
-  const loginWithGoogle = async () => {
+  const loginWithGoogle = async (redirectPath) => {
     setLoading(true);
 
     try {
@@ -77,7 +77,7 @@ export const useAuth = () => {
 
       toast.success("Google login successful 🎉");
 
-      navigate("/");
+      navigate(redirectPath || "/", { replace: true });
 
       return result.user;
     } catch (error) {
