@@ -1,16 +1,15 @@
+import { useAuth } from "@/hooks/useAuth";
 import { FaGoogle } from "react-icons/fa";
+import { useLocation } from "react-router";
 import SocialButton from "./SocialButton";
-
 const GoogleLogin = () => {
-  const handleGoogleLogin = () => {
-    console.log("google login");
-  };
-
+  const { loginWithGoogle } = useAuth();
+  const { state } = useLocation();
   return (
     <SocialButton
       icon={FaGoogle}
       text="Login with Google"
-      onClick={handleGoogleLogin}
+      onClick={() => loginWithGoogle(state)}
     />
   );
 };

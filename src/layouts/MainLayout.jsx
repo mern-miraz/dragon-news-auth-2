@@ -1,16 +1,17 @@
 import ScrollToTop from "@/components/shared/ScrollToTop";
-import { Outlet } from "react-router";
 import LatestNews from "../components/latestNews/LatestNews";
 import Header from "../components/shared/Header";
-import Navbar from "../components/shared/Navbar";
+
+import Navbar from "@/components/navbar/Navbar";
+import { Outlet } from "react-router";
 import LeftAside from "./Home/LeftAside";
 import RightAside from "./Home/RightAside";
 
 const MainLayout = () => {
   return (
-    <>
+    <div className="max-w-[1140px] mx-auto px-3">
       <ScrollToTop />
-      <div className="max-w-[1140px] mx-auto px-3">
+      <div className="">
         {/* HEADER */}
         <Header />
 
@@ -44,7 +45,7 @@ const MainLayout = () => {
           </aside>
         </section>
       </div>
-    </>
+    </div>
   );
 };
 

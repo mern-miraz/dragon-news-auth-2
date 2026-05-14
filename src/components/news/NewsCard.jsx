@@ -10,9 +10,11 @@ import { Badge } from "@/components/ui/badge";
 
 import { Bookmark, CalendarDays, Eye, Flame, Share2 } from "lucide-react";
 import { FaStar } from "react-icons/fa";
+import { Link } from "react-router";
 
 const NewsCard = ({ news }) => {
   const {
+    id,
     title,
     author,
     image_url,
@@ -31,7 +33,7 @@ const NewsCard = ({ news }) => {
       })
     : "Unknown date";
 
-  const ratingValue = rating?.number || 0;
+  const ratingValue = Math.round(rating?.number || 0);
 
   return (
     <Card className="group overflow-hidden border bg-background shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
@@ -69,7 +71,7 @@ const NewsCard = ({ news }) => {
       </CardHeader>
 
       {/* Image */}
-      <div className="relative">
+      <div className="relative overflow-hidden">
         <img
           src={image_url}
           alt={title}
@@ -92,10 +94,23 @@ const NewsCard = ({ news }) => {
       </div>
 
       {/* Content */}
-      <CardContent className="space-y-3 p-5">
+      <CardContent className="space-y-4 p-5">
         <h2 className="line-clamp-2 text-lg font-bold leading-snug">{title}</h2>
 
-        <p className="line-clamp-3 text-sm text-muted-foreground">{details}</p>
+        <p className="line-clamp-3 text-sm leading-6 text-muted-foreground">
+          {details}
+        </p>
+
+        {/* Read More */}
+        <Link
+          to={`/news-details/${id}`}
+          onClick={() => {
+            sessionStorage.setItem("newsScrollPosition", window.scrollY);
+          }}
+          className="inline-flex items-center text-sm font-semibold text-primary transition hover:underline"
+        >
+          Read More →
+        </Link>
 
         {/* Tags */}
         <div className="flex flex-wrap gap-2">
@@ -118,7 +133,7 @@ const NewsCard = ({ news }) => {
           </div>
 
           <span className="text-sm text-muted-foreground">
-            {ratingValue.toFixed(1)}
+            {rating?.number?.toFixed(1) || "0.0"}
           </span>
         </div>
 
